@@ -1,25 +1,50 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TAG RUN</title><link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101827">
+  <title>TAG RUN</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-<h1>🏃 TAG RUN</h1>
-<p>서로 다른 장소에서도 함께하는 2인용 술래잡기</p>
-<section id="lobby">
-<button id="create">방 만들기</button>
-<div class="join"><input id="roomInput" placeholder="방 코드 입력" maxlength="4"><button id="join">참가하기</button></div>
-<p id="roomInfo">먼저 방을 만들고 친구에게 코드를 알려주세요.</p>
-</section>
-<div class="hud"><b id="role">대기 중</b><b id="timer">03:00</b></div>
-<canvas id="game" width="600" height="360"></canvas>
-<div class="controls">
-<button data-dir="up">▲</button>
-<div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div>
-</div>
-<p id="message">두 명이 접속하면 게임이 시작됩니다.</p>
-</main>
-<script src="/socket.io/socket.io.js"></script><script src="client.js"></script>
-</body></html>
+  <main>
+    <header>
+      <h1>🏃 TAG RUN</h1>
+      <p>친구와 함께하는 온라인 술래잡기</p>
+    </header>
+
+    <section class="panel" id="lobby">
+      <div class="actions">
+        <button id="create">방 만들기</button>
+        <button id="copy" class="secondary" disabled>초대 링크 복사</button>
+      </div>
+      <div class="join">
+        <input id="roomInput" maxlength="6" placeholder="방 코드" autocomplete="off">
+        <button id="join" class="secondary">방 참가</button>
+      </div>
+      <p id="roomInfo">방을 만들거나 친구의 초대 링크로 참가하세요.</p>
+      <p id="notice" role="status"></p>
+    </section>
+
+    <section class="hud">
+      <strong id="role">대기 중</strong>
+      <strong id="timer">03:00</strong>
+    </section>
+    <canvas id="game" width="600" height="360" aria-label="게임 화면"></canvas>
+    <p id="message">두 명이 참가하면 자동으로 시작합니다.</p>
+
+    <section class="touch" aria-label="이동 조작">
+      <button data-dir="up" aria-label="위로">▲</button>
+      <div>
+        <button data-dir="left" aria-label="왼쪽">◀</button>
+        <button data-dir="down" aria-label="아래">▼</button>
+        <button data-dir="right" aria-label="오른쪽">▶</button>
+      </div>
+    </section>
+    <p class="help">키보드: 방향키 또는 WASD · 태블릿: 화면의 방향 버튼</p>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
